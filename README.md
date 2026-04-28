@@ -1,36 +1,78 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Aniceto Obina Jr CV Portfolio
 
-## Getting Started
+This is a responsive AI-assisted CV website for Aniceto Obina Jr, an Information Technology student at St. Paul University Philippines and future full-stack developer.
 
-First, run the development server:
+## Links
+
+- Live Vercel site: https://my-first-nextjs-orcin.vercel.app/
+- Public GitHub repository: https://github.com/ceto-31/my-first-nextjs
+- GitHub profile: https://github.com/ceto-31
+- Contact email: anicetoakaajobina@gmail.com
+
+## Tech Stack
+
+- Next.js 15
+- React 19
+- TypeScript
+- Tailwind CSS 4
+- Shadcn-style UI components built from Radix Slot, class-variance-authority, clsx, and tailwind-merge
+- next-themes for manual dark/light mode switching
+- lucide-react icons
+
+## Features Implemented
+
+- Professional profile page with headshot/avatar image
+- Personal bio and career summary
+- Skills and technical competencies section
+- Student-focused experience section
+- Education background section
+- Projects/portfolio section for DineClick System, Marketplace System, and Landing Page work
+- Contact section with email, GitHub profile, and source repository links
+- Responsive layout for desktop and mobile screens
+- Working dark/light mode toggle
+- Production-ready Vercel deployment setup
+
+## AI Generation Approach
+
+The website was created through an AI-assisted workflow. The initial project was generated as a Next.js app, then refined into a CV portfolio using AI guidance to structure sections, improve layout, add Shadcn-style components, and implement dark/light mode.
+
+Required v0.dev evidence should be added before final submission:
+
+- v0.dev project link: add your actual v0.dev share URL here
+- v0.dev generation screenshot: save the screenshot as `docs/v0-dev-process.png`
+
+Dark and light mode screenshots are stored in `docs/light-mode.png` and `docs/dark-mode.png` after running the screenshot verification step.
+
+## Local Development
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Run the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000 in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Quality Checks
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Run linting:
 
-## Learn More
+```bash
+npm run lint
+```
 
-To learn more about Next.js, take a look at the following resources:
+Run a production build:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm run build
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Deployment
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The project is deployed on Vercel. Push changes to the connected GitHub repository, then Vercel can build and publish the latest version from the main branch.
