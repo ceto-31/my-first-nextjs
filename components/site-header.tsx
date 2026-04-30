@@ -60,7 +60,7 @@ export function SiteHeader() {
                       "text-muted-foreground hover:text-foreground",
                       isActive && "text-foreground",
                     )}
-                    aria-current={isActive ? "true" : undefined}
+                    aria-current={isActive ? "location" : undefined}
                   >
                     {link.label}
                     {isActive && (
