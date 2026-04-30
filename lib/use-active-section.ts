@@ -1,9 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export function useActiveSection(ids: string[], options?: IntersectionObserverInit) {
   const [active, setActive] = useState<string>(ids[0] ?? "");
+  // Hold the latest options without re-subscribing the observer on each render.
+  const optionsRef = useRef(options);
+  optionsRef.current = options;
 
   useEffect(() => {
     if (typeof window === "undefined" || ids.length === 0) return;
@@ -24,13 +27,15 @@ export function useActiveSection(ids: string[], options?: IntersectionObserverIn
       {
         rootMargin: "-40% 0px -50% 0px",
         threshold: [0, 0.25, 0.5, 0.75, 1],
-        ...options,
+        ...optionsRef.current,
       },
     );
 
     elements.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
-  }, [ids, options]);
+    // ids is the only structural dependency; we deliberately read `options`
+    // via a ref so callers can pass an inline object without thrashing the observer.
+  }, [ids]);
 
   return active;
 }
