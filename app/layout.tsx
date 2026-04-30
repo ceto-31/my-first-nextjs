@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import Script from "next/script";
 
 import { ThemeProvider } from "@/components/theme-provider";
 import { profile } from "@/lib/data";
@@ -79,6 +78,17 @@ const personJsonLd = {
   },
 };
 
+// Defense in depth: escape `<`, `>`, and U+2028/U+2029 so the JSON payload
+// cannot terminate the surrounding <script> tag, even if data ever becomes dynamic.
+function safeJsonLd(value: unknown) {
+  return JSON.stringify(value)
+    .replace(/</g, "\\u003c")
+    .replace(/>/g, "\\u003e")
+    .replace(/&/g, "\\u0026")
+    .replace(/\u2028/g, "\\u2028")
+    .replace(/\u2029/g, "\\u2029");
+}
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -91,11 +101,10 @@ export default function RootLayout({
           Skip to content
         </a>
         <ThemeProvider>{children}</ThemeProvider>
-        <Script
-          id="person-jsonld"
+        <script
           type="application/ld+json"
-          strategy="afterInteractive"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+          // Static, build-time content. Sanitized by safeJsonLd above.
+          dangerouslySetInnerHTML={{ __html: safeJsonLd(personJsonLd) }}
         />
       </body>
     </html>
