@@ -8,14 +8,21 @@ import { Reveal } from "@/components/reveal";
 import { projects, type Project } from "@/lib/data";
 
 function findCover(slug: string): string | null {
+  // Only allow simple slug characters; defends against any future dynamic input.
+  if (!/^[a-z0-9-]+$/i.test(slug)) return null;
   const dir = path.join(process.cwd(), "public", "projects");
+  try {
+    if (!fs.existsSync(dir)) return null;
+  } catch {
+    return null;
+  }
   const exts = [".png", ".jpg", ".jpeg", ".webp", ".avif"];
   for (const ext of exts) {
     const file = path.join(dir, `${slug}${ext}`);
     try {
       if (fs.existsSync(file)) return `/projects/${slug}${ext}`;
     } catch {
-      // ignore
+      // ignore and try the next extension
     }
   }
   return null;
