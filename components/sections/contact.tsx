@@ -24,7 +24,7 @@ export function ContactSection() {
     <Section
       id="contact"
       eyebrow="Contact"
-      heading="Let&rsquo;s connect."
+      heading={"Let\u2019s connect."}
       description="Open to internships, beginner-friendly collaborations, and conversations about growing as a developer."
     >
       <Reveal>
