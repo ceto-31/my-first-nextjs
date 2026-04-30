@@ -9,13 +9,19 @@ type RevealProps = {
   children: React.ReactNode;
   className?: string;
   delay?: number;
-  as?: keyof typeof motion;
 };
 
 export function Reveal({ children, className, delay = 0 }: RevealProps) {
   const reduce = useReducedMotion();
+  const [mounted, setMounted] = React.useState(false);
 
-  if (reduce) {
+  React.useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  // Render a static div on the server and on the very first client render
+  // to avoid a hydration mismatch when the user prefers reduced motion.
+  if (!mounted || reduce) {
     return <div className={cn(className)}>{children}</div>;
   }
 
