@@ -12,7 +12,7 @@ export default function Home() {
   return (
     <>
       <SiteHeader />
-      <main id="main">
+      <main id="main" tabIndex={-1} className="focus:outline-none">
         <HeroSection />
         <AboutSection />
         <SkillsSection />
